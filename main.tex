@@ -1,0 +1,281 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\Gb}{G_b}
+
+\title[Biased converting branching random walks]{Biased converting branching random walks: an explicit counterexample and quadratic failure scaling}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60J80, 60K35, 60G50}
+\keywords{branching random walk, competition models, converting branching random walk, transient escape, supermartingale, counterexample}
+
+\begin{document}
+
+\begin{abstract}
+Under the written displacement assumptions of Deijfen and Vilkas (2023) for competing branching random walks with type conversion, nearest-neighbor support does not imply recurrence. For every dimension $d \ge 2$, we construct explicit finite-range binary displacement laws with positive mass on all nearest neighbors such that blue has a supercritical directional advantage over red, yet the probability $q_d(p)$ that blue colors infinitely many sites lies strictly between $0$ and $1$ for every conversion probability $p \in (0, 1]$, while $q_d(0) = 1$. Moreover, the failure probability $1 - q_d(p)$ satisfies explicit two-sided bounds of order $\Theta_d(p^2)$ as $p \downarrow 0$. The proof combines a deterministic red front envelope, a thinned blue genealogy, and a transient red-forest supermartingale, refuting the literal small-$p$ certainty claim under the written hypotheses without deciding the recurrent case.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+We study the two-type converting branching random walk (BRW) on $\ZZ^d$ ($d \ge 2$) introduced by Deijfen and Vilkas~\cite{DV2023}. At time $0$, a single red particle occupies $0$ and a single blue particle occupies $e_1$, permanently coloring those two sites red and blue respectively. At each integer time $n \ge 1$, every particle is replaced by its children, whose displacements from the parent's site are independent draws from the parent's type law ($\nu_r$ for red, $\nu_b$ for blue). Any uncolored site receives the permanent color of its first arrivals (using any fixed local tie-breaking rule when both types arrive simultaneously). Each child landing on a site of the opposite permanent color converts to that site's color independently with probability $p \in [0, 1]$. All results below remain valid regardless of whether particles losing a simultaneous arrival tie convert immediately or only upon subsequent visits.
+
+Let $\Gb$ be the event that infinitely many sites of $\ZZ^d$ receive the permanent color blue. Note that $\Gb$ differs from blue particle survival at a given time, since a red particle can later land on a permanent blue site and convert to blue. For any direction $u \in \mathbb{R}^d \setminus \{0\}$, write $\rho_r(u) = \max_{z \in \operatorname{supp}(\nu_r)} \langle u, z \rangle$ for the maximal red step projection in direction $u$, $A_r(u) = \{z \in \ZZ^d : \langle u, z \rangle > \rho_r(u)\}$, and $n_b(A) = m_b \nu_b(A)$ for the expected number of blue children displaced into $A$, where $m_r, m_b$ are the offspring means.
+
+Deijfen and Vilkas~\cite{DV2023} established certainty at $p = 0$ under a directional advantage (\cite[Proposition~1.2(a)]{DV2023}) and positive monopoly probabilities near $p = 1$ when $\nu_r = \nu_b$ (\cite[Theorem~1.3]{DV2023}); meanwhile Ghosh and Jahnel~\cite[Theorem~2.2]{GJ2025} studied almost-sure coexistence at $p = 0$ for matching asymptotic shapes. For positive conversion probability, Deijfen and Vilkas~\cite[Theorem~1.4]{DV2023} stated that whenever $n_b(A_r(u)) > 1$, one has $\PP_p(\Gb) = 1$ for all $0 \le p < 1 - 1 / n_b(A_r(u))$. Their proof on printed page~10 invokes joint recurrence of the underlying walks, yet the standing displacement assumptions in~\cite[Section~1, p.~2]{DV2023} require only finite-range support containing all nearest neighbors—without imposing symmetry, zero drift, or recurrence. Here we construct an explicit family of binary laws in every dimension $d \ge 2$ that satisfies all written standing assumptions and has $n_b(A_r(e_1)) = 6 / 5 > 1$, yet violates certainty at every $p \in (0, 1]$ and exhibits exact $\Theta_d(p^2)$ failure scaling as $p \downarrow 0$.
+
+Let $\NN_d = \{\pm e_j : 1 \le j \le d\}$. Each particle has exactly $2$ children ($m_r = m_b = 2$), with displacement laws
+\begin{equation}\label{eq:laws}
+r = \frac{97}{100}, \qquad a_d = \frac{3}{100(2 d - 1)}, \qquad b_d = \frac{1}{5 d}, \qquad
+\begin{cases}
+\nu_r(e_2) = r, & \\
+\nu_r(z) = a_d & (z \in \NN_d \setminus \{e_2\}), \\
+\nu_b(2 e_1) = 3 / 5, & \\
+\nu_b(z) = b_d & (z \in \NN_d).
+\end{cases}
+\end{equation}
+Both $\nu_r$ and $\nu_b$ are probability measures placing strictly positive mass on all $2 d$ nearest neighbors. Write $q_d(p) = \PP_p(\Gb)$ for the laws~\eqref{eq:laws}, and set
+\[
+c_d = \frac{359}{10000 d^2}\Bigl(\frac{97}{100}\Bigr)^{10}.
+\]
+
+\begin{theorem}[Counterexample and quadratic failure scaling]\label{thm:main}
+For every integer $d \ge 2$, the laws~\eqref{eq:laws} satisfy
+\begin{equation}\label{eq:advantage}
+\rho_r(e_1) = 1, \qquad m_b \nu_b(A_r(e_1)) = \frac{6}{5} > 1.
+\end{equation}
+For every local tie-breaking rule and every $p \in [0, 1]$,
+\begin{equation}\label{eq:uniform}
+\frac{5}{9} \le q_d(p) \le 1 - c_d p^2,
+\end{equation}
+and for every $0 \le p < 1 / 2$,
+\begin{equation}\label{eq:smallp}
+q_d(p) \ge 1 - \Bigl(\frac{p}{1 - p}\Bigr)^2.
+\end{equation}
+In particular, $q_d(0) = 1$, whereas $0 < q_d(p) < 1$ for every $p \in (0, 1]$; thus the certainty set $\{p \in (0, 1) : q_d(p) = 1\}$ is empty and the uncertainty set $\{p \in (0, 1) : 0 < q_d(p) < 1\}$ equals $(0, 1)$. Moreover, for $0 < p < 1 / 2$,
+\begin{equation}\label{eq:quadratic}
+c_d p^2 \le 1 - q_d(p) \le \frac{p^2}{(1 - p)^2},
+\end{equation}
+so $1 - q_d(p) = \Theta_d(p^2)$ as $p \downarrow 0$.
+\end{theorem}
+
+Intuitively, how can blue possess a strict directional speed advantage ($n_b(A_r(e_1)) = 6 / 5 > 1$) while still failing to expand with probability $\Omega_d(p^2)$ for every $p > 0$? Because red steps move predominantly in the orthogonal $+e_2$ direction ($r = 97 / 100$), two simultaneous conversions at time $1$—both blue children jumping to the red origin $0$ and converting to red, an event of probability $b_d^2 p^2$—followed by all eight red grandchildren stepping upward to $e_2$ and $2 e_2$ leave zero blue particles and a single permanent blue site $e_1$ at height $x_2 = 0$ (Figure~\ref{fig:cylinder}). From that moment on, the red forest drifts rapidly upward in the $e_2$ direction and avoids the entire half-space $\{x_2 \le 0\}$ forever with probability at least $359 / 400$, preventing any red particle from ever returning to $e_1$ to regenerate blue. Conversely, because no red site can advance past $x_1 = n$ by time $n$, thinning blue along non-converting edges ($U > p$) produces a supercritical binary tree whose first infinite ray outruns the red front by the strong law of large numbers, showing that failure requires extinction of this thinned tree and therefore occurs with probability at most $p^2 / (1 - p)^2$.
+
+Note that $q_d(p)$ remains continuous at $p = 0$ ($q_d(p) \to 1$); what fails immediately at any $p > 0$ is exact certainty $q_d(p) = 1$ (contradicting~\cite[Theorem~1.4]{DV2023} on $0 < p < 1 / 6$ under its written hypotheses). No classification for recurrent or symmetric kernels is claimed here. Table~\ref{tab:notation} summarizes the notation.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\ZZ^d, d, e_j, \NN_d$ & Integer lattice, dimension $d \ge 2$, standard basis vectors, and $\{\pm e_j : 1 \le j \le d\}$ \\
+$\nu_r, \nu_b, m_r, m_b$ & Red and blue displacement laws~\eqref{eq:laws} and offspring means ($m_r = m_b = 2$) \\
+$r, a_d, b_d$ & Weights $97 / 100$, $3 / (100(2 d - 1))$, and $1 / (5 d)$ \\
+$p, \PP_p, \Gb, q_d(p)$ & Conversion probability, model law, infinite blue coloring event, and $\PP_p(\Gb)$ \\
+$\rho_r(u), A_r(u), n_b(A)$ & Maximal red projection, $\{z : \langle u, z \rangle > \rho_r(u)\}$, and $m_b \nu_b(A)$ \\
+$f, \gamma_p$ & Offspring generating function and thinned-tree extinction probability $[p / (1 - p)]^2$ \\
+$E, H, \eta, \alpha_d$ & Two-step cylinder event, $\{x : x_2 \le 0\}$, height weight $\eta = 1 / 40$, and factor~\eqref{eq:alpha} \\
+$V_0, c_d$ & Initial forest weight $41 / 400$ and lower coefficient $359 (97 / 100)^{10} / (10000 d^2)$ \\
+$F_t(h), A_T$ & Finite-horizon avoidance probability and generation-$T$ new-blue-site event \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_generation_cylinder_and_kernels.pdf}
+\caption{Displacement kernels~\eqref{eq:laws} (for $d = 2$) and the exact two-generation cylinder event $E$. Open circles indicate permanent site colors; filled dots and labels show active particles and multiplicities. At time $1$, both blue children jump to $0$ and convert; at time $2$, all eight red children lie at heights $x_2 \in \{1, 2\}$, leaving $e_1$ as the sole permanent blue site.}
+\label{fig:cylinder}
+\end{figure}
+
+\section{Red front envelope and lower bounds for blue expansion}\label{sec:lower}
+
+We first prove a deterministic upper bound on the first coordinate of all red particles and sites—including particles born from blue-to-red conversions.
+
+\begin{lemma}[Deterministic red envelope]\label{lem:envelope}
+Under~\eqref{eq:laws}, at every integer time $n \ge 0$, every red particle and every site permanently colored red by time $n$ has first coordinate at most $n$.
+\end{lemma}
+
+\begin{proof}
+At $n = 0$, the unique red particle and red site sit at $0$, whose first coordinate is $0$. Assume the statement holds at time $n - 1$. Because every displacement in $\operatorname{supp}(\nu_r) = \NN_d$ has first coordinate at most $1$, every child of a red parent at time $n$ lands at a site with first coordinate at most $n$. Any site newly colored red at time $n$ must receive at least one such red arrival (a tie cannot produce red without a red arrival), so its first coordinate is at most $n$; previously red sites already have first coordinate at most $n - 1$. Finally, a blue child converts to red only upon landing at a site colored red by time $n$, whose first coordinate is therefore at most $n$. Induction completes the proof.
+\end{proof}
+
+\begin{lemma}[Uniform positive lower bound]\label{lem:fast}
+For every $d \ge 2$ and every $p \in [0, 1]$, $q_d(p) \ge 5 / 9$.
+\end{lemma}
+
+\begin{proof}
+Starting from the initial blue particle at $e_1$, retain only children taking displacement $2 e_1$, and iterate this thinning rule. At time $n$, every retained particle sits at $(1 + 2 n) e_1$. By Lemma~\ref{lem:envelope}, this site is neither previously red nor visited by any red particle at time $n$, so retained particles remain blue with probability $1$ regardless of $p$ or tie-breaking. The number of retained particles forms a Galton--Watson process with $\operatorname{Bin}(2, 3 / 5)$ offspring distribution and generating function $f(s) = (2 / 5 + 3 s / 5)^2$. The smallest root of $f(s) = s$ in $[0, 1]$ is $4 / 9$, so survival occurs with probability $5 / 9$, coloring the infinitely many distinct sites $(1 + 2 n) e_1$ permanently blue.
+\end{proof}
+
+\begin{lemma}[Small-$p$ lower bound via thinned genealogy]\label{lem:ray}
+For every $d \ge 2$ and every $0 \le p < 1 / 2$, $q_d(p) \ge 1 - [p / (1 - p)]^2$.
+\end{lemma}
+
+\begin{proof}
+Attach an independent $\operatorname{Uniform}(0, 1)$ conversion mark $U$ to every child in the blue genealogical tree (even when the child lands on an uncolored or blue site), and retain an edge from parent to child whenever $U > p$. Every retained particle stays blue even if it lands on a red site. Because marks are independent of displacements, the retained tree is a Galton--Watson process with $\operatorname{Bin}(2, 1 - p)$ offspring law, independent of all blue displacements. For $0 \le p < 1 / 2$, the smallest fixed point of $s \mapsto (p + (1 - p) s)^2$ in $[0, 1]$ is $\gamma_p = [p / (1 - p)]^2$.
+
+On the survival event of this locally finite retained tree (which has probability $1 - \gamma_p$), choose the lexicographically first infinite ray using only the retained genealogy and conversion marks. Because this selection does not inspect positions, the displacements along the ray are i.i.d.\ with law $\nu_b$, whose first-coordinate mean is
+\[
+\EE_{\nu_b}[X_1] = 2 \cdot \frac{3}{5} + b_d - b_d = \frac{6}{5} > 1.
+\]
+By the strong law of large numbers, the first coordinate $S_n$ of the ray's time-$n$ particle satisfies $S_n / n \to 6 / 5$ almost surely, so $S_n > n$ for all sufficiently large $n$ and $S_n \to \infty$. By Lemma~\ref{lem:envelope}, every arrival with $S_n > n$ lands on an uncolored or blue site with no red tie, so infinitely many distinct sites become permanently blue. Hence $q_d(p) \ge 1 - \gamma_p$.
+\end{proof}
+
+\section{Transient escape and proof of Theorem~\ref{thm:main}}\label{sec:upper}
+
+We now show that once all active particles are red and elevated in the $+e_2$ direction, the entire red forest avoids the half-space $H = \{x \in \ZZ^d : x_2 \le 0\}$ forever with uniformly positive probability.
+
+\begin{lemma}[Supermartingale avoidance of the lower half-space]\label{lem:escape}
+Consider a one-type red BRW with binary offspring and displacement law $\nu_r$ from~\eqref{eq:laws}, initialized with four particles at $e_2$ and four particles at $2 e_2$. For every $d \ge 2$, the probability that no descendant ever enters $H = \{x \in \ZZ^d : x_2 \le 0\}$ is at least $359 / 400$.
+\end{lemma}
+
+\begin{proof}
+Set $\eta = 1 / 40$ and assign weight $\eta^{x_2}$ to a particle at position $x$. The expected sum of the weights of a particle's two children, divided by the parent's weight, is
+\begin{equation}\label{eq:alpha}
+\alpha_d = 2\bigl(r \eta + a_d \eta^{-1} + (2 d - 2) a_d\bigr) = \frac{97}{2000} + \frac{3(2 d + 38)}{50(2 d - 1)}.
+\end{equation}
+For every integer $d \ge 2$,
+\[
+\frac{1777}{2000} - \alpha_d = \frac{39(d - 2)}{25(2 d - 1)} \ge 0,
+\]
+so $\alpha_d \le 1777 / 2000 < 1$ uniformly in $d \ge 2$ (Figure~\ref{fig:contraction}).
+
+Freeze each genealogical branch upon its first entry into $H$, keeping the frozen particle's weight constant thereafter. Because every live particle's expected children weight shrinks by $\alpha_d < 1$ while frozen weights remain unchanged, the total weight (live plus frozen) is a nonnegative supermartingale with initial value
+\[
+V_0 = 4 \eta + 4 \eta^2 = \frac{4}{40} + \frac{4}{1600} = \frac{41}{400}.
+\]
+Because $\nu_r$ takes only nearest-neighbor steps, every first entry into $H$ occurs at height $x_2 = 0$, contributing weight $\eta^0 = 1$. Hence the expected number of first-hit particles by time $t$ is at most $V_0$; letting $t \to \infty$ by monotone convergence shows that the probability of any hit is at most $41 / 400$, leaving avoidance probability at least $359 / 400$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_supermartingale_contraction_and_escape.pdf}
+\caption{Red-forest supermartingale weight analysis. (a) Expected weight multiplier $\alpha_d(\eta)$ versus $\eta \in (0.005, 0.25)$ for $d \in \{2, 3, 4, 10\}$; at $\eta = 1 / 40$, $\alpha_d \le 1777 / 2000 < 1$ for every $d \ge 2$. (b) Exact initial weight $V_0 = 41 / 400$ bounding the hit probability and certifying avoidance probability at least $359 / 400$.}
+\label{fig:contraction}
+\end{figure}
+
+\begin{proposition}[Quadratic failure lower bound]\label{prop:upper}
+For every $d \ge 2$ and every $p \in [0, 1]$, $q_d(p) \le 1 - c_d p^2$.
+\end{proposition}
+
+\begin{proof}
+Define the two-generation cylinder event $E$ as follows: at time $1$, both children of the initial red particle at $0$ move to $e_2$, while both children of the initial blue particle at $e_1$ move by $-e_1$ to the red site $0$ and both convert to red; at time $2$, all eight children of the resulting four red particles (two at $0$ and two at $e_2$) take displacement $+e_2$. No ties occur in $E$, and its probability is $\PP_p(E) = r^2 b_d^2 p^2 r^8 = r^{10} b_d^2 p^2$. On $E$, time $2$ ends with four red particles at $e_2$, four red particles at $2 e_2$, zero blue particles, and $e_1$ as the sole permanent blue site.
+
+Conditional on $E$, run the subsequent dynamics using fresh randomness. On the event that the ordinary red forest from Lemma~\ref{lem:escape} never enters $H = \{x_2 \le 0\}$, no red particle ever visits $e_1 \in H$, so no red-to-blue conversion ever occurs and the interacting process coincides forever with the ordinary red forest. The final permanent blue set is therefore $\{e_1\}$, which lies in $\Gb^c$. By independence and Lemma~\ref{lem:escape},
+\[
+\PP_p(\Gb^c) \ge \PP_p(E) \cdot \frac{359}{400} = r^{10} b_d^2 p^2 \cdot \frac{359}{400} = \frac{359}{10000 d^2}\Bigl(\frac{97}{100}\Bigr)^{10} p^2 = c_d p^2. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $2 e_1$ is the unique displacement of $\nu_b$ with first coordinate exceeding $\rho_r(e_1) = 1$,~\eqref{eq:laws} gives $m_b \nu_b(A_r(e_1)) = 2 \cdot \frac{3}{5} = \frac{6}{5} > 1$. Combining Lemmas~\ref{lem:fast} and~\ref{lem:ray} with Proposition~\ref{prop:upper} gives~\eqref{eq:uniform}, \eqref{eq:smallp}, and~\eqref{eq:quadratic}, together with $q_d(0) = 1$ and $0 < q_d(p) < 1$ for all $p \in (0, 1]$.
+\end{proof}
+
+Notice also that the directional advantage requires no external shape theorem: from any generation-$n$ blue particle, the $2 e_1$-only subtree survives with probability $5 / 9$ independently across $2^n$ particles, so at least one survives with probability $1 - (4 / 9)^{2^n} \to 1$, giving asymptotic first-coordinate speed $2$ for the free blue BRW versus at most $1$ for red.
+
+\section{Computational verification and scope}\label{sec:comp}
+
+Two separate Python scripts archived in the public repository verify the exact constants, finite-step enumerations, and finite-horizon diagnostics (strictly as numerical evidence, never substituting for the infinite-time proofs above):
+\begin{itemize}
+\item \texttt{explore.py} uses exact rational arithmetic to check kernel normalization and~\eqref{eq:alpha} across $d \in \{2, 3, 4, 10, 1000\}$, checks the two-sided probability sandwich~\eqref{eq:uniform}--\eqref{eq:quadratic} across 5,020 $(d, p)$ instances (including the crossing point $p = 2 / 5$, the published-theorem cutoff $p = 1 / 6$, and the critical thinning point $p = 1 / 2$), enumerates all first-generation spatial and conversion outcomes to verify $\PP_p(\text{no blue at } t = 1) = b_d^2 p^2 (1 - a_d p)^2$ under both tie rules, iterates the finite-horizon avoidance recursion $F_{t + 1}(h) = (a_d F_t(h - 1) + (2 d - 2) a_d F_t(h) + r F_t(h + 1))^2$ through $t = 60$ (giving $F_{60}(1)^4 F_{60}(2)^4 \approx 0.91439 > 359 / 400 = 0.8975$ at $d = 2$), and checks the deterministic red envelope across 192 eight-generation spatial runs.
+\item \texttt{audit.py} re-derives all algebraic identities symbolically with SymPy without importing \texttt{explore.py} and checks the exact rational first-hit recursion against the supermartingale bound $V_0 = 41 / 400$.
+\end{itemize}
+
+Figure~\ref{fig:bounds} plots the exact sandwich~\eqref{eq:uniform}--\eqref{eq:quadratic} for $d = 2$ ($c_2 \approx 0.00661838$) together with empirical frequencies $\widehat{a}_8(p)$ of the finite-horizon event $A_8$ (that a previously uncolored site turns permanently blue at generation $8$) from 400,000 simulated paths ($40{,}000$ per $p \in \{0.05, 0.10, \dots, 0.50\}$) strictly as finite-time visual context.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_expansion_probability_bounds_and_mc.pdf}
+\caption{Exact two-sided bounds for $q_2(p)$ (blue lower curve $\max\{5 / 9, 1 - [p / (1 - p)]^2\}$; red upper curve $1 - c_2 p^2$) and log--log inset showing the $\Theta(p^2)$ failure envelope as $p \downarrow 0$. The dotted line $p = 1 / 6$ marks the literal cutoff of~\cite[Theorem~1.4]{DV2023}. Green points with 95\% Wilson intervals show finite-horizon empirical frequencies of $A_8$ ($400{,}000$ paths) strictly as finite-time illustrations.}
+\label{fig:bounds}
+\end{figure}
+
+\subsection*{Scope limits and open questions}
+This counterexample targets strictly the written hypotheses of~\cite[Theorem~1.4]{DV2023}, which impose nearest-neighbor support without requiring symmetry or recurrence. Adding a recurrence hypothesis removes the transient escape mechanism of Lemma~\ref{lem:escape}; thus three central open questions remain: (1) whether~\cite[Theorem~1.4]{DV2023} holds when $\nu_r$ and $\nu_b$ are assumed recurrent or symmetric; (2) whether $q_d(p)$ is monotone in $p$ for general displacement laws; and (3) what the sharp phase diagram is for arbitrary fixed $(\nu_r, \nu_b)$ at positive conversion probability.
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the converting branching random walk model and results of M.~Deijfen and T.~Vilkas~\cite{DV2023}, as well as the coexistence analysis of P.~P.~Ghosh and B.~Jahnel~\cite{GJ2025}. While the model, directional-advantage framework, and certainty statement~\cite[Theorem~1.4]{DV2023} appeared in~\cite{DV2023}, the explicit family~\eqref{eq:laws}, the deterministic post-conversion red envelope (Lemma~\ref{lem:envelope}), the thinned-genealogy lower bound (Lemma~\ref{lem:ray}), the red-forest escape supermartingale (Lemma~\ref{lem:escape}), and the resulting refutation and $\Theta_d(p^2)$ failure scaling (Theorem~\ref{thm:main}) are new contributions of this work. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/biased-converting-brw-counterexample}
+archive the LaTeX source, vector figures, and both standalone Python verification scripts (\texttt{explore.py} and \texttt{audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{DV2023,GJ2025}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 8 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (including verifying why time-one extinction alone fails due to permanent blue site regeneration), exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as selecting a position-dependent infinite ray or conflating particle absence at time $1$ with failure of $\Gb$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (the published version of record of~\cite{DV2023} on printed pages 2--4 and 10, and~\cite{GJ2025}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational and symbolic arithmetic (tolerance $0$, with tolerance $10^{-12}$ only for cross-formulation floating checks) across 5020 cases of dimension--probability pairs ($2 \le d \le 1000$, $0 \le p \le 1$), exact first-generation outcome enumerations, 60-step avoidance recursions, 192 eight-generation spatial envelope runs, and 400000 finite-horizon illustrative paths, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{9}
+
+\bibitem{DV2023}
+M.~Deijfen and T.~Vilkas,
+\emph{Competition on $\ZZ^d$ driven by branching random walk},
+Electron. Commun. Probab. \textbf{28} (2023), paper no.~15, 1--11,
+\href{https://doi.org/10.1214/23-ECP521}{doi:10.1214/23-ECP521}, arXiv:2203.14166.
+
+\bibitem{GJ2025}
+P.~P.~Ghosh and B.~Jahnel,
+\emph{Coexistence for competing branching random walks with identical asymptotic shape on $\ZZ^d$},
+arXiv:2512.09153, 2025.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
