@@ -1,6 +1,6 @@
 # Biased converting branching random walks: an explicit counterexample and quadratic failure scaling
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 Under the written standing assumptions of Deijfen and Vilkas (ECP 2023), nearest-neighbor support does not impose recurrence. We construct explicit binary displacement laws in every dimension $d \ge 2$ with $m_b \nu_b(A_r(e_1)) = 6 / 5 > 1$ for which:
