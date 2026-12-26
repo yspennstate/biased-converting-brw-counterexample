@@ -11,7 +11,7 @@ Under the written standing assumptions of Deijfen and Vilkas (ECP 2023), nearest
 - $c_d p^2 \le 1 - q_d(p) \le p^2 / (1 - p)^2$ for all $0 < p < 1 / 2$ (exact $\Theta_d(p^2)$ failure scaling).
 
 ## Contents
-- `main.tex`, `main.pdf` — manuscript source and compiled PDF
+- `main.tex`, [`main.pdf`](main.pdf) — manuscript source and compiled PDF
 - `figures/` — three vector PDF figures
 - `explore.py` — exact rational checks, 5,020-instance parameter grid, first-step enumeration, and 192 envelope simulations
 - `audit.py` — separate SymPy symbolic derivation and rational first-hit recursion checks
